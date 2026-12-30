@@ -11,9 +11,9 @@ const LOCAL_KEY = 'hv:ai:local';
 const PROVIDERS = {
   gemini: {
     label: 'Google Gemini (Khuyên dùng · Miễn phí)',
-    defaultModel: 'gemini-2.5-flash',
-    models: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'],
-    placeholder: 'AIzaSy...',
+    defaultModel: 'gemini-3.5-flash-lite',
+    models: ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest'],
+    placeholder: 'AQ.... hoặc AIzaSy...',
     hint: 'Lấy khoá miễn phí tại aistudio.google.com/apikey. Chạy trực tiếp trên trình duyệt, hỗ trợ tiếng Việt rất tốt.',
     needsKey: true,
     needsUrl: false,
