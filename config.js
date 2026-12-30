@@ -9,5 +9,8 @@ window.HV_CONFIG = {
   mqtt: ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'],
   firebase: null,
   /* Supabase (cơ sở dữ liệu thật): dán Project URL và khoá anon public (Settings → API). Xem README mục Supabase. */
-  supabase: { url: 'https://gshnjnboqbfpknrtfhor.supabase.co', anonKey: 'sb_publishable_SXsVncmX7BzT_yB2b4K7lQ_q9PbP7Tc' }
+  supabase: { url: 'https://gshnjnboqbfpknrtfhor.supabase.co', anonKey: 'sb_publishable_SXsVncmX7BzT_yB2b4K7lQ_q9PbP7Tc' },
+  /* Trợ lý AI (tuỳ chọn): có thể cấu hình trực tiếp trong Admin → Hỗ trợ khách, hoặc đặt URL proxy AI tại đây:
+     ai: { provider: 'custom', endpoint: 'https://your-proxy.run.app/v1/chat/completions', model: 'gemini-2.5-flash' } */
+  ai: null
 };

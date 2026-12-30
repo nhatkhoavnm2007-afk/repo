@@ -54,10 +54,13 @@ Thông tin nhà hàng, địa chỉ, giá và số điện thoại là dữ li�
 - Đổi tài khoản: Admin → Nhà hàng & cài đặt → Chuyển khoản (VietQR).
 
 
-## Hỗ trợ khách hàng (chatbot)
-- Trên iPad bấm **Hỗ trợ**. Trợ lý ảo hiểu tiếng Việt có dấu hoặc không dấu. Nó trả lời về món, giá, khuyến mãi, món chay, món không cay, Wi‑Fi, giờ mở cửa, địa chỉ và dị ứng, xem trạng thái món đã gọi, và hỗ trợ thanh toán QR.
-- Gõ “thêm 2 bò Mỹ và 1 trà đào”, trợ lý sẽ tự bỏ món vào giỏ. Gõ “gợi ý cho 4 người”, trợ lý đề xuất một combo và thêm cả combo vào giỏ bằng một chạm.
-- Khi khách cần người thật (“gặp nhân viên”, “khiếu nại”…), tin nhắn chuyển về **Admin → Hỗ trợ khách**. Nhân viên trả lời ngay và khách thấy trên iPad.
+## Hỗ trợ khách hàng (Trợ lý AI)
+- **Tích hợp AI thật (Google Gemini / Groq / OpenAI / OpenRouter / Proxy)**: vào **Admin (`#admin`) → Hỗ trợ khách → ⚙️ Cấu hình AI** để dán API key (có thể lấy miễn phí từ Google AI Studio hoặc Groq), thêm kiến thức riêng của quán và đồng bộ tự động tới toàn bộ iPad.
+- **Dự phòng AI nội bộ thông minh**: khi chưa gắn API key hoặc mất mạng, trợ lý vẫn tự chạy ngay trên iPad, hiểu tiếng Việt có/không dấu, gợi ý món theo số người & ngân sách, thêm món vào giỏ, xem trạng thái bếp và mở mã VietQR.
+- **Trợ lý AI cho nhân viên ngay tại Admin → Hỗ trợ khách**:
+  - **✨ AI gợi ý trả lời**: tự đọc hội thoại + đơn đang mở của bàn để soạn câu trả lời lịch sự chỉ với 1 chạm.
+  - **🤖 Tự động trả lời**: bật công tắc để AI tự trả lời các câu hỏi phổ biến của khách gửi về quầy (các trường hợp khiếu nại/huỷ món tự động cảnh báo cho nhân viên xử lý).
+  - **🧪 Thử chat AI**: kiểm tra trực tiếp phản hồi của AI theo từng bàn ngay trong trang Admin.
 - Sau khi thanh toán, khách đánh giá bằng sao và chọn nhận xét. Kết quả xem ở **Admin → Dữ liệu**.
 
 ## Supabase (cơ sở dữ liệu thật)
