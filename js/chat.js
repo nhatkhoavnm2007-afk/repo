@@ -84,13 +84,23 @@ function render() {
   el.innerHTML = rows.join('');
   el.scrollTop = el.scrollHeight;
   const cm = $('#chatMode'); if (cm) cm.innerHTML = aiHeaderText();
+  const cfg = AI ? AI.getConfig() : { enabled: true };
+  const isStaff = mode === 'staff' || !cfg.enabled;
+  $$('#chatTabs [data-chip]').forEach(b => {
+    const k = b.dataset.chip;
+    b.classList.toggle('on', (k === 'staff') === isStaff);
+    if (k === 'bot') b.hidden = !cfg.enabled;
+  });
+  const qbar = $('#chatQuick'); if (qbar) qbar.hidden = isStaff;
   const cq = $('#chatQ');
   if (cq) {
-    const cfg = AI ? AI.getConfig() : { enabled: true };
-    cq.placeholder = (mode === 'staff' || !cfg.enabled) ? 'Nhắn cho nhân viên…' : 'Hỏi AI bất cứ gì: “gợi ý 4 người tầm 1 triệu”, “thêm 2 bò Mỹ”…';
+    cq.placeholder = isStaff ? 'Nhắn cho nhân viên…' : 'Hỏi AI bất cứ gì: “gợi ý 4 người tầm 1 triệu”, “thêm 2 bò Mỹ”…';
   }
 }
-function badge() { const b = $('#kChatN'); if (b) b.textContent = unread || ''; }
+function badge() {
+  const b = $('#kChatN'); if (b) b.textContent = unread || '';
+  const f = $('#aiFabN'); if (f) f.textContent = unread || '';
+}
 function open() {
   unread = 0; badge();
   const cfg = AI ? AI.getConfig() : { enabled: true, botName: 'Trợ lý AI' };
@@ -425,8 +435,8 @@ function send(text) {
 }
 function chip(v) {
   if (v.startsWith('q:')) { send(v.slice(2)); return; }
-  if (v === 'staff') { toStaff(false); return; }
-  if (v === 'bot') { mode = 'bot'; saveLog(); bot('Trợ lý AI đây! Bạn cần mình giúp gì nè?', BASE_CHIPS, { text: 'Quay lại trợ lý AI.' }); return; }
+  if (v === 'staff') { if (mode === 'staff') return; toStaff(false); return; }
+  if (v === 'bot') { if (mode === 'bot') return; mode = 'bot'; saveLog(); bot('Trợ lý AI đây! Bạn cần mình giúp gì nè?', BASE_CHIPS, { text: 'Quay lại trợ lý AI.' }); return; }
   if (v === 'cart') { A.openDrawer('cartD'); return; }
   if (v === 'orders') { A.openDrawer('ordD'); return; }
   if (v === 'qr') { A.kQR(); return; }

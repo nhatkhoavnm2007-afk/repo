@@ -782,7 +782,7 @@ const ACT = {
   callOpen: () => show('#mCall'),
   ordersOpen: () => openDrawer('ordD'),
   cartOpen: () => openDrawer('cartD'),
-  chatOpen: () => { hide('#mCall'); openDrawer('chatD'); },
+  chatOpen: () => { hide('#mCall'); showWelcome(false); openDrawer('chatD'); },
   supEnd: b => confirmModal('Kết thúc hội thoại?', 'Xoá các tin nhắn của ' + tName(b.dataset.t) + '.', 'Kết thúc', () => window.HVChat.supEnd(b.dataset.t)),
   bkExport: () => window.HVChat.bkExport(),
   sqlCopy: () => { try { navigator.clipboard.writeText(window.HVChat.SQL); toast('Đã chép lệnh SQL.'); } catch (e) { toast('Hãy bôi đen và chép thủ công.'); } },

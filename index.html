@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=13">
+<link rel="stylesheet" href="css/app.css?v=14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e0301e'/%3E%3Cpath d='M32 12c6 10 14 14 14 26a14 14 0 0 1-28 0c0-7 4-10 6-15 2 5 4 7 6 7-2-6 0-12 2-18z' fill='%23f5b638'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -53,7 +53,7 @@
       <ul class="info" id="wInfo"></ul>
       <div class="wpromos" id="wPromos"></div>
       <div class="wgal" id="wGal"></div>
-      <div class="wact"><button class="btn p xl" data-act="start">Bắt đầu gọi món</button><span class="tablebadge" id="wTable"></span></div>
+      <div class="wact"><button class="btn p xl" data-act="start">Bắt đầu gọi món</button><button class="btn g xl" data-act="chatOpen">✨ Hỏi Trợ lý AI</button><span class="tablebadge" id="wTable"></span></div>
     </div>
   </div>
 
@@ -61,7 +61,7 @@
     <button class="brand" data-act="welcome" aria-label="Về trang chào"><span class="logo" aria-hidden="true"></span><span id="kName"></span></button>
     <span class="tablepill" id="kTable"></span>
     <nav class="knav">
-      <button class="kbtn chatb" data-act="chatOpen"><span>Hỗ trợ</span><b id="kChatN"></b></button>
+      <button class="kbtn chatb" data-act="chatOpen"><span>Hỗ trợ AI</span><b id="kChatN"></b></button>
       <button class="kbtn" data-act="callOpen">Gọi nhân viên</button>
       <button class="kbtn" data-act="ordersOpen">Món đã gọi <b id="kOrdCount"></b></button>
       <button class="kbtn cart" data-act="cartOpen"><span>Giỏ món</span><b id="kCartCount">0</b><em id="kCartSum"></em></button>
@@ -77,6 +77,8 @@
       <div class="kgrid" id="kgrid"></div>
     </div>
   </main>
+
+  <button class="aifab" id="aiFab" data-act="chatOpen" aria-label="Mở Trợ lý AI hỗ trợ"><span class="aifab-ic" aria-hidden="true">✨</span><span>Hỏi AI</span><b id="aiFabN"></b></button>
 
   <!-- chi tiết món + 3D -->
   <div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dName">
@@ -121,9 +123,21 @@
     <div class="dl" id="oLines"></div>
     <div class="df" id="oFoot"></div>
   </aside>
-  <aside class="drawer chatd" id="chatD" aria-label="Trợ lý hỗ trợ khách">
-    <div class="dh"><div class="cbh"><span class="cbav" aria-hidden="true"></span><div><h2>Hỗ trợ khách hàng</h2><small id="chatMode"></small></div></div><button class="x" data-act="drawerClose" aria-label="Đóng">✕</button></div>
+  <aside class="drawer chatd" id="chatD" aria-label="Trợ lý AI hỗ trợ khách">
+    <div class="dh"><div class="cbh"><span class="cbav" aria-hidden="true"></span><div><h2>Trợ lý AI · Hỗ trợ</h2><small id="chatMode"></small></div></div><button class="x" data-act="drawerClose" aria-label="Đóng">✕</button></div>
+    <div class="chatbar" id="chatTabs">
+      <button type="button" class="on" data-chip="bot">✨ Trợ lý AI</button>
+      <button type="button" data-chip="staff">👤 Nhắn nhân viên</button>
+    </div>
     <div class="dl chatlog" id="chatLog" aria-live="polite"></div>
+    <div class="chatquick" id="chatQuick">
+      <button type="button" data-chip="q:gợi ý cho 4 người">🍲 Gợi ý combo</button>
+      <button type="button" data-chip="q:món bán chạy">🔥 Bán chạy</button>
+      <button type="button" data-chip="q:món không cay">🌿 Không cay</button>
+      <button type="button" data-chip="q:khuyến mãi">🎁 Ưu đãi</button>
+      <button type="button" data-chip="q:món của tôi">⏱️ Trạng thái bếp</button>
+      <button type="button" data-chip="q:thanh toán">💳 Tính tiền / QR</button>
+    </div>
     <form class="chatin" id="chatF"><input id="chatQ" autocomplete="off" maxlength="300" aria-label="Nhập tin nhắn"><button class="btn p">Gửi</button></form>
   </aside>
   <div class="scrim" id="scrim" data-act="drawerClose"></div>
@@ -136,7 +150,7 @@
       <button data-call="tools"><b>Thêm chén đũa</b><span>Chén, đũa, muỗng, khăn</span></button>
       <button data-call="bill"><b>Thanh toán</b><span>Mang hoá đơn ra bàn</span></button>
     </div>
-    <button class="btn xl" data-act="chatOpen">Nhắn tin / hỏi trợ lý ảo</button>
+    <button class="btn g xl" data-act="chatOpen">✨ Hỏi Trợ lý AI / Nhắn nhân viên</button>
     <button class="btn" data-act="close">Đóng</button>
   </div></div>
 
@@ -185,18 +199,18 @@
 <div class="modal" id="mRc"><div class="sheet rcwrap"><div class="rc" id="rc"></div><div class="acts"><button class="btn p" data-act="print">In hoá đơn</button><button class="btn" data-act="close">Đóng</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/RoomEnvironment.js"></script>
 <script src="lib/RoundedBoxGeometry.js"></script>
 <script src="lib/OrbitControls.js"></script>
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="js/food3d.js?v=13"></script>
-<script src="js/data.js?v=13"></script>
-<script src="js/store.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
-<script src="js/ai.js?v=13"></script>
-<script src="js/chat.js?v=13"></script>
+<script src="js/food3d.js?v=14"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/store.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/ai.js?v=14"></script>
+<script src="js/chat.js?v=14"></script>
 </body>
 </html>
