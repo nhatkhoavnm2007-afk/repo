@@ -11,10 +11,10 @@ const LOCAL_KEY = 'hv:ai:local';
 const PROVIDERS = {
   gemini: {
     label: 'Google Gemini (Khuyên dùng · Miễn phí)',
-    defaultModel: 'gemini-3.5-flash-lite',
-    models: ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest'],
+    defaultModel: 'gemini-4-helium',
+    models: ['gemini-4-neon', 'gemini-4-helium', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'],
     placeholder: 'AQ.... hoặc AIzaSy...',
-    hint: 'Lấy khoá miễn phí tại aistudio.google.com/apikey. Chạy trực tiếp trên trình duyệt, hỗ trợ tiếng Việt rất tốt.',
+    hint: 'Lấy khoá tại aistudio.google.com/apikey. gemini-4-helium & gemini-3.5-flash-lite chạy được miễn phí; gemini-4-neon cần bật thanh toán (billing) trên Google AI Studio.',
     needsKey: true,
     needsUrl: false,
   },
@@ -78,7 +78,7 @@ const TONES = {
 const DEFAULTS = {
   enabled: true,
   provider: 'gemini',
-  model: 'gemini-2.5-flash',
+  model: 'gemini-4-helium',
   apiKey: '',
   endpoint: '',
   shareKey: true,
@@ -227,30 +227,44 @@ async function callLLM(cfg, systemPrompt, messages, expectJson) {
   const timer = setTimeout(() => ctrl.abort(), 22000);
   try {
     if (cfg.provider === 'gemini') {
-      const model = encodeURIComponent(cfg.model || 'gemini-2.5-flash');
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-      const contents = messages.map(m => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: String(m.content || '') }],
-      }));
-      const body = {
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: {
-          temperature: 0.45,
-          maxOutputTokens: 900,
-        },
+      const reqGemini = async (mdl) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`;
+        const contents = messages.map(m => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: String(m.content || '') }],
+        }));
+        const isThinking = /^gemini-(4-|3\.[6-9]|3-)/.test(mdl);
+        const body = {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: {
+            temperature: 0.45,
+            maxOutputTokens: isThinking ? 1400 : 900,
+          },
+        };
+        if (expectJson) body.generationConfig.responseMimeType = 'application/json';
+        if (isThinking) body.generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(cfg.apiKey || '').trim() },
+          body: JSON.stringify(body),
+          signal: ctrl.signal,
+        });
+        const j = await res.json().catch(() => ({}));
+        return { res, j, mdl };
       };
-      if (expectJson) body.generationConfig.responseMimeType = 'application/json';
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: ctrl.signal,
-      });
-      const j = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((j.error && j.error.message) || `Gemini HTTP ${res.status}`);
-      const txt = (((j.candidates || [])[0] || {}).content && j.candidates[0].content.parts || []).map(p => p.text || '').join('').trim();
+      const primary = cfg.model || 'gemini-4-helium';
+      const chain = [primary].concat(['gemini-4-helium', 'gemini-3.5-flash-lite'].filter(m => m !== primary));
+      let last = null;
+      for (let i = 0; i < chain.length; i++) {
+        const r = await reqGemini(chain[i]);
+        last = r;
+        if (r.res.ok) break;
+        if (!expectJson || ![404, 429, 503].includes(r.res.status)) break;
+      }
+      if (!last.res.ok) throw new Error((last.j.error && last.j.error.message) || `Gemini HTTP ${last.res.status}`);
+      const parts = (((last.j.candidates || [])[0] || {}).content && last.j.candidates[0].content.parts) || [];
+      const txt = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
       if (!txt) throw new Error('Gemini không trả về nội dung.');
       return txt;
     }
